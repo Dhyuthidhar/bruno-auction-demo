@@ -1,0 +1,24 @@
+{
+  "name": "bruno-auction-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Learning demo: testing a small auction API with Bruno, locally and in CI",
+  "type": "module",
+  "scripts": {
+    "start": "tsx src/server.ts",
+    "typecheck": "tsc --noEmit",
+    "test:bruno": "cd bruno && bru run --env local",
+    "test:api": "start-server-and-test start http://localhost:3000/health test:bruno"
+  },
+  "dependencies": {
+    "express": "5.3.0"
+  },
+  "devDependencies": {
+    "@types/express": "5.0.6",
+    "@types/node": "22.20.8",
+    "@usebruno/cli": "4.4.0",
+    "start-server-and-test": "3.0.13",
+    "tsx": "4.23.18",
+    "typescript": "7.1.2"
+  }
+}

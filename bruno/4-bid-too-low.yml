@@ -1,0 +1,33 @@
+info:
+  name: Bid too low
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{baseUrl}}/lots/1/bids"
+  body:
+    type: json
+    data: |-
+      {
+        "amount": 150
+      }
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "409"
+    - expression: res.body.error
+      operator: eq
+      value: Bid too low
+    - expression: res.body.highestBid
+      operator: eq
+      value: "150"
+
+docs: |-
+  Sends the same amount as the current highest bid.
+  Equal is not higher, so the API must reject it.

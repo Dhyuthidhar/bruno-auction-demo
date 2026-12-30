@@ -1,0 +1,12 @@
+node_modules/
+dist/
+results/
+.env
+.env.*
+*.log
+.DS_Store
+# tool config that may appear in the home folder
+.claude/
+.npm/
+.cache/
+.config/

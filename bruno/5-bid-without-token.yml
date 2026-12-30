@@ -1,0 +1,26 @@
+info:
+  name: Bid without token
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: "{{baseUrl}}/lots/1/bids"
+  body:
+    type: json
+    data: |-
+      {
+        "amount": 200
+      }
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "401"
+    - expression: res.body.error
+      operator: eq
+      value: Missing or invalid token
+
+docs: |-
+  This request has no auth section, so no token is sent.

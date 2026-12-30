@@ -1,0 +1,28 @@
+info:
+  name: Login
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{baseUrl}}/login"
+  body:
+    type: json
+    data: |-
+      {
+        "username": "demo",
+        "password": "demo-password"
+      }
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        // Save the token so later requests can use {{token}}
+        bru.setVar("token", res.body.token);
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "200"
+    - expression: res.body.token
+      operator: isString
